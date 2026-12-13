@@ -18,7 +18,7 @@ const initialForm = {
   name: '',
   email: '',
   plan: '',
-  vibe: '',
+  location: '',
   date: '',
   timing: '',
   firstChapter: '',
@@ -127,6 +127,7 @@ function App() {
         window.open(url.toString(), '_blank', 'noopener,noreferrer')
       }
 
+      await new Promise((resolve) => window.setTimeout(resolve, 1200))
       setSubmitted(true)
     } catch (error) {
       setSubmitError(
@@ -151,10 +152,10 @@ function App() {
     const requirements = [
       Boolean(form.name.trim() && form.email.trim()),
       Boolean(form.plan),
-      Boolean(form.vibe),
+      Boolean(form.location),
       Boolean(form.date && form.timing && form.firstChapter.trim()),
       Boolean(form.consent),
-      true,
+      Boolean(form.note.trim()),
     ]
     return requirements[formStep]
   }
@@ -452,13 +453,14 @@ function App() {
                   <fieldset>
                     <legend>
                       Which plan has the better plot twist?
-                      <small>Choose your preferred chapter opener.</small>
+                      <small>If you know, you know — plot twist 😏</small>
                     </legend>
                     <div className="option-grid">
                       {[
+                        ['movie-at-my-place', 'A movie at my place'],
+                        ['long-drive', 'A long drive with no rush'],
                         ['coffee', 'Coffee & a long conversation'],
-                        ['dinner', 'Dinner & a walk afterward'],
-                        ['surprise', 'A surprise, if you’re feeling brave'],
+                        ['sudden-plan', 'A sudden plan — just say go'],
                       ].map(([value, label]) => (
                         <label className="option-card" key={value}>
                           <input
@@ -480,22 +482,23 @@ function App() {
                 {formStep === 2 && (
                   <fieldset>
                     <legend>
-                      What kind of atmosphere should we test?
-                      <small>There is no wrong answer—only excellent evidence.</small>
+                      Which location has better chemistry?
+                      <small>Pick the setting for our next move.</small>
                     </legend>
                     <div className="option-grid three">
                       {[
-                        ['cozy', 'Cozy corners'],
-                        ['bright', 'City lights'],
-                        ['spontaneous', 'A little spontaneity'],
+                        ['quiet', 'A quiet place'],
+                        ['with-people', 'Somewhere with people'],
+                        ['mountains', 'Mountains & fresh air'],
+                        ['open-sky', 'Beach / open sky'],
                       ].map(([value, label]) => (
                         <label className="option-card" key={value}>
                           <input
                             required
                             type="radio"
-                            name="vibe"
+                            name="location"
                             value={value}
-                            checked={form.vibe === value}
+                            checked={form.location === value}
                             onChange={updateField}
                           />
                           <span className="option-radio" />
@@ -584,6 +587,7 @@ function App() {
                   <label className="full-field">
                     <span>A note for the planner</span>
                     <textarea
+                      required
                       name="note"
                       value={form.note}
                       onChange={updateField}
@@ -620,7 +624,11 @@ function App() {
                     Lock in this move <span aria-hidden="true">→</span>
                   </button>
                 ) : (
-                  <button type="submit" className="submit-button" disabled={submitting}>
+                  <button
+                    type="submit"
+                    className="submit-button"
+                    disabled={submitting || !requiredForStep()}
+                  >
                     {submitting ? 'Sending…' : 'Send my answer'}
                     <span aria-hidden="true">✦</span>
                   </button>

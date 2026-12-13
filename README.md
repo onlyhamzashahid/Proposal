@@ -27,7 +27,7 @@ without sending data.
 1. In Make, add a **Webhook → Custom webhook** module and copy its generated URL.
 2. Put that URL in `.env` as `VITE_MAKE_WEBHOOK_URL`.
 3. Add a **Google Sheets → Add a Row** module after the webhook.
-4. Map the JSON fields: `name`, `email`, `plan`, `vibe`, `timing`,
+4. Map the JSON fields: `name`, `email`, `plan`, `location`, `date`, `timing`,
    `firstChapter`, `note`, `submittedAt`, and `source`.
 5. Add an **Email → Send an Email** module after Sheets. Use `email` as the
    recipient when the form should email the person who submitted it.
@@ -43,7 +43,7 @@ The webhook receives:
   "name": "Reebs",
   "email": "reebs@example.com",
   "plan": "dinner",
-  "vibe": "cozy",
+  "location": "mountains",
   "date": "2026-12-20",
   "timing": "19:00",
   "firstChapter": "The one with the good conversation",
